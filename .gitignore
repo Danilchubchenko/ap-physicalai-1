@@ -210,3 +210,7 @@ __marimo__/
 logs/
 *.mp4
 *.pt
+# ── Мои локальные файлы ──
+*.tar.gz
+*.bak
+training_run_02.txt

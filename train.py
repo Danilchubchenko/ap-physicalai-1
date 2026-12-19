@@ -22,6 +22,7 @@ from device_utils import (
 import jax
 import torch
 from mujoco_playground import registry, wrapper_torch
+from mujoco_playground.config import manipulation_params  # ЛР2
 from rsl_rl.runners import OnPolicyRunner
 
 from config import ENV_NAME, build_runner_cfg
@@ -81,8 +82,14 @@ def main():
     print(f"Лог/чекпоинты:    {log_dir}")
     print()
 
+    # ЛР2: PPO-конфиг из playground (в нём learning_rate)
+    print(manipulation_params.rsl_rl_config("PandaPickCube").to_dict())
+
     env_cfg = registry.get_default_config(ENV_NAME)
+    # ЛР2: веса компонент награды (в них gripper_box)
     apply_mjx_overrides_to_playground_cfg(env_cfg)
+    env_cfg.reward_config.scales.gripper_box = 8.0
+    print(f"reward_config.scales:{env_cfg.reward_config.scales}")
     raw_env = registry.load(ENV_NAME, config=env_cfg)
 
     brax_env = wrapper_torch.RSLRLBraxWrapper(
@@ -101,6 +108,8 @@ def main():
     cfg_dict["seed"] = args.seed
     cfg_dict["max_iterations"] = args.max_iters
     cfg_dict["save_interval"] = args.save_interval
+    # ЛР2: learning_rate, с которым пойдёт обучение
+    print(f"learning_rate:{cfg_dict['algorithm']['learning_rate']}")
 
     # Сохраняем конфиг до создания runner'а (construct_algorithm делает pop на actor/critic)
     config_path = os.path.join(log_dir, "config.json")
