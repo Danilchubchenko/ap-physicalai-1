@@ -88,7 +88,7 @@ def main():
     env_cfg = registry.get_default_config(ENV_NAME)
     # ЛР2: веса компонент награды (в них gripper_box)
     apply_mjx_overrides_to_playground_cfg(env_cfg)
-    env_cfg.reward_config.scales.gripper_box = 8.0
+    'env_cfg.reward_config.scales.gripper_box = 8.0'
     print(f"reward_config.scales:{env_cfg.reward_config.scales}")
     raw_env = registry.load(ENV_NAME, config=env_cfg)
 
